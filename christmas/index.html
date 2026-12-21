@@ -147,7 +147,7 @@ and the entire team at Golden Lampstand</p><p class="body">Christmas 2026</p></s
 </main>
 <footer><button id="back" hidden></button><div id="dots" aria-hidden="true"></div><button id="next" hidden></button></footer>
 <span id="status" role="status" aria-live="polite"></span></div>
-<dialog id="sound" aria-labelledby="soundTitle"><h3 id="soundTitle"></h3><p id="about"></p><input hidden type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg"><button id="pick"></button><p id="track" role="status"></p><audio id="audio" src="silent-night.mp3" loop preload="auto" controls></audio><button id="remove" hidden></button><button id="close"></button></dialog>
+<dialog id="sound" aria-labelledby="soundTitle"><h3 id="soundTitle"></h3><p id="about"></p><input hidden type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg"><button id="pick"></button><p id="track" role="status"></p><audio id="audio" loop preload="auto" controls playsinline><source src="silent-night.m4a" type="audio/mp4"><source src="silent-night.mp3" type="audio/mpeg"></audio><button id="remove" hidden></button><button id="close"></button></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), narrow=matchMedia('(max-width:860px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -204,7 +204,7 @@ function language(n){
 }
 function openCard(l){
  if(busy||page)return;lang=l;busy=true;$('welcome').classList.add('unseal');
- if(src&&!audio.error&&!audio.dataset.paused)audio.play().catch(()=>{});
+ if(!audio.dataset.paused){audio.load();audio.play().catch(()=>{})}
  setTimeout(()=>{show(1);$('welcome').classList.remove('unseal');busy=false},still.matches?0:1190);
 }
 function home(){if(busy)return;audio.pause();if(audio.readyState)audio.currentTime=0;show(0);resize()}
@@ -218,7 +218,7 @@ document.addEventListener('keydown',e=>{if($('sound').open||e.altKey||e.ctrlKey|
 $('stage').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
 $('stage').addEventListener('touchend',e=>{if(!touch||!page)return;let dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy)&&(dx>0||page<end())){if(e.cancelable)e.preventDefault();go(dx<0?1:-1)}},{passive:false});
 $('full').hidden=!document.fullscreenEnabled;$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}};
-$('music').onclick=()=>{autoplay(false);$('sound').showModal()};$('close').onclick=()=>$('sound').close();$('pick').onclick=()=>$('file').click();
+$('music').onclick=()=>{autoplay(false);if(audio.paused){delete audio.dataset.paused;audio.play().catch(()=>{})}$('sound').showModal()};$('close').onclick=()=>$('sound').close();$('pick').onclick=()=>$('file').click();
 audio.addEventListener('pause',()=>{if(page===0&&$('sound').open)audio.dataset.paused='1'});audio.addEventListener('play',()=>delete audio.dataset.paused);function clearMusic(){audio.pause();audio.removeAttribute('src');audio.load();if(src)URL.revokeObjectURL(src);src='';$('file').value='';$('track').textContent='';audio.hidden=$('remove').hidden=true;$('music').classList.remove('has')}
 $('remove').onclick=clearMusic;
 $('file').onchange=()=>{let f=$('file').files[0];if(!f)return;clearMusic();src=URL.createObjectURL(f);audio.src=src;$('track').textContent=f.name;audio.hidden=$('remove').hidden=false;$('music').classList.add('has');audio.play().catch(()=>{})};
