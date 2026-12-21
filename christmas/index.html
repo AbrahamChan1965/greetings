@@ -419,4 +419,19 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-</template></body></html>
+</template><script>
+(function(){
+ var song=null,started=false;
+ function playSong(){
+   if(started&&song&&!song.paused)return;
+   if(!song){song=new Audio('silent-night.mp3');song.loop=true;}
+   started=true;
+   song.play().catch(function(){started=false;});
+ }
+ document.addEventListener('pointerdown',function(){playSong();},true);
+ document.addEventListener('click',function(e){
+   if(e.target.closest&&e.target.closest('a[href*="video.wordnspirit"]')){if(song)song.pause();}
+ },true);
+})();
+</script>
+</body></html>
