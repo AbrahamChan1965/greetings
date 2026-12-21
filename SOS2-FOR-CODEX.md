@@ -18,3 +18,11 @@ Music stops mid-letter on his devices. Muse extended file to 238s
 but Abe still reports sound ending halfway. Please diagnose why
 (playback code, preload, file size 3.8MB, browser limits) and fix properly.
 Verify duration actually served and played; report commit SHA.
+
+## Update 2026-12-21 14:47 ET
+Abe reports music stops at ~30s despite served file being 238s.
+Muse suspected browser cache of old 28s file under same URL and
+renamed soundtrack to christmas/silent-night-238.mp3 (deployed
+9a5299a1), but Abe asks Codex to fix properly. Please verify on
+real devices that playback continues past 30s to full 238s,
+half volume, fade-out ending, and fix whatever stops it.
