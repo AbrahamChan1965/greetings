@@ -204,7 +204,7 @@ function language(n){
 }
 function openCard(l){
  if(busy||page)return;lang=l;busy=true;$('welcome').classList.add('unseal');
- if(!audio.dataset.paused){audio.load();audio.play().catch(()=>{})}
+ if(!audio.dataset.paused)audio.play().catch(()=>{})
  setTimeout(()=>{show(1);$('welcome').classList.remove('unseal');busy=false},still.matches?0:1190);
 }
 function home(){if(busy)return;audio.pause();if(audio.readyState)audio.currentTime=0;show(0);resize()}
@@ -227,7 +227,7 @@ const sky=$('sky'),ctx=sky.getContext('2d');let seed=2026,rand=()=>((seed=seed*1
 let frame=0,last=0;
 function draw(t=0){if(t===0||t-last>65){last=t;ctx.clearRect(0,0,sky.width,sky.height);for(const [x,y,r,phi] of stars){const a=x*innerWidth,b=y*innerHeight;ctx.fillStyle='rgba(255,236,189,'+((.55+.27*Math.sin(t*.001+phi))*(1-y*.75))+')';ctx.beginPath();ctx.arc(a,b,.35+r*r*1.1,0,Math.PI*2);ctx.fill();if(r>.97){ctx.fillRect(a-.45,b-5, .9,10);ctx.fillRect(a-3,b-.45,6,.9)}}}if(!still.matches&&!document.hidden&&page===0)frame=requestAnimationFrame(draw)}
 function resize(){cancelAnimationFrame(frame);let d=Math.min(devicePixelRatio||1,2);sky.width=innerWidth*d;sky.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);draw()}
-window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoplay(false);resize()});still.addEventListener('change',resize);show(0,false);resize();
+window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoplay(false);resize()});still.addEventListener('change',resize);document.addEventListener('pointerdown',()=>{if(page>0&&audio.paused&&!audio.dataset.paused)audio.play().catch(()=>{})});show(0,false);resize();
 </script><template id="fontLicenses">Subset of Iansui
 ﻿Copyright 2022 The Iansui Project Authors (https://github.com/ButTaiwan/iansui).
 
