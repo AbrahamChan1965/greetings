@@ -147,7 +147,7 @@ and the entire team at Golden Lampstand</p><p class="body">Christmas 2026</p></s
 </main>
 <footer><button id="back" hidden></button><div id="dots" aria-hidden="true"></div><button id="next" hidden></button></footer>
 <span id="status" role="status" aria-live="polite"></span></div>
-<dialog id="sound" aria-labelledby="soundTitle"><h3 id="soundTitle"></h3><p id="about"></p><input hidden type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg"><button id="pick"></button><p id="track" role="status"></p><audio id="audio" src="silent-night.mp3" preload="auto" controls></audio><button id="remove" hidden></button><button id="close"></button></dialog>
+<dialog id="sound" aria-labelledby="soundTitle"><h3 id="soundTitle"></h3><p id="about"></p><input hidden type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg"><button id="pick"></button><p id="track" role="status"></p><audio id="audio" src="silent-night-238.mp3" preload="auto" controls></audio><button id="remove" hidden></button><button id="close"></button></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), narrow=matchMedia('(max-width:860px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -167,7 +167,7 @@ function autoplay(on){
  if(active)timer=setTimeout(()=>{show(page+1);autoplay(true)},page===1?7500:8500)
 }
 $('auto').onclick=()=>autoplay(!timer);
-let lang=0,page=0,busy=false,src='silent-night.mp3',touch=null;
+let lang=0,page=0,busy=false,src='silent-night-238.mp3',touch=null;
 for(const link of ['film','watchAgain','video0','video1'])$(link).addEventListener('click',()=>{autoplay(false);audio.pause()});
 const audio=$('audio'),end=()=>narrow.matches?3:2;
 function show(p,animate=true){
