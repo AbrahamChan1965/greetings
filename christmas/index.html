@@ -169,7 +169,7 @@ function autoplay(on){
 $('auto').onclick=()=>autoplay(!timer);
 let lang=0,page=0,busy=false,src='silent-night.mp3',touch=null;$('music').classList.add('has');$('track').textContent='Silent Night';$('pick').hidden=$('remove').hidden=true;
 for(const link of ['film','watchAgain','video0','video1'])$(link).addEventListener('click',()=>{autoplay(false);audio.pause()});
-const audio=new Audio('silent-night.m4a');audio.loop=true;audio.preload='auto';const end=()=>narrow.matches?3:2;
+const audio=new Audio('silent-night.mp3');audio.loop=true;audio.preload='auto';const end=()=>narrow.matches?3:2;
 function show(p,animate=true){
  const resume=!animate&&!!timer;page=Math.max(0,Math.min(p,end()));const m=messages[lang],mobile=narrow.matches;
  autoplay(resume);$('watchAgain').textContent=lang?'Watch The Watchers · 7:00 ↗':'觀看《守夜的人》 · 7:00 ↗';document.documentElement.lang=lang?'en':'zh-Hant';
