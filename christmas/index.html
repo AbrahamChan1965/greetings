@@ -143,7 +143,7 @@ Luke 2:10–11</blockquote><p class="body">It was still dark when they heard tho
 Revelation 22:20</blockquote><p class="body">May you and your family know the grace of Christ this Christmas and his peace and hope in the year ahead.</p><p class="sig">Warmly in Christ,
 Rev. Abraham Chan, PhD
 Stella Tse, Executive Director
-and the entire team at Golden Lampstand</p><p class="body">Christmas 2026</p></section><a id="watchAgain" href="https://video.wordnspirit.com/" target="_blank" rel="noopener noreferrer">觀看《守夜的人》 · 7:00 ↗</a><a id="supportLink" href="https://glsna.org/support-us/" target="_blank" rel="noopener" style="display:block;margin-top:10px">感恩支持奉獻 ›</a></article></section>
+and the entire team at Golden Lampstand</p><p class="body">Christmas 2026</p></section><a id="watchAgain" href="https://video.wordnspirit.com/" target="_blank" rel="noopener noreferrer">觀看《守夜的人》 ↗</a><a id="supportLink" href="https://glsna.org/support-us/" target="_blank" rel="noopener" style="display:block;text-align:center;color:#7d3225;font:600 18px/1.6 system-ui,sans-serif;text-underline-offset:4px;padding:8px 0">感恩支持奉獻 ›</a></article></section>
 </main>
 <footer><button id="back" hidden></button><div id="dots" aria-hidden="true"></div><button id="next" hidden></button></footer>
 <span id="status" role="status" aria-live="polite"></span></div>
@@ -172,7 +172,7 @@ for(const link of ['film','watchAgain','video0','video1'])$(link).addEventListen
 const audio=$('audio'),end=()=>narrow.matches?3:2;
 function show(p,animate=true){
  const resume=!animate&&!!timer;page=Math.max(0,Math.min(p,end()));const m=messages[lang],mobile=narrow.matches;
- autoplay(resume);$('watchAgain').textContent=lang?'Watch The Watchers · 7:00 ↗':'觀看《守夜的人》 · 7:00 ↗';$('supportLink').textContent=lang?'Give with gratitude ›':'感恩支持奉獻 ›';document.documentElement.lang=lang?'en':'zh-Hant';
+ autoplay(resume);$('watchAgain').textContent=lang?'Watch The Watchers ↗':'觀看《守夜的人》 ↗';$('supportLink').textContent=lang?'Give with gratitude ›':'感恩支持奉獻 ›';document.documentElement.lang=lang?'en':'zh-Hant';
  for(const id of ['news','title','fear','tidings','lref','soundTitle','about','pick','remove','close'])$(id).textContent=m[id];
  $('text0').hidden=!!lang;$('text1').hidden=!lang;
  for(const id of ['home','music','full']){$(id).title=m[id];$(id).setAttribute('aria-label',m[id])}
