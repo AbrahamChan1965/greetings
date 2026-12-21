@@ -172,7 +172,7 @@ for(const link of ['film','watchAgain','video0','video1'])$(link).addEventListen
 const audio=$('audio'),end=()=>narrow.matches?3:2;
 function show(p,animate=true){
  const resume=!animate&&!!timer;page=Math.max(0,Math.min(p,end()));const m=messages[lang],mobile=narrow.matches;
- autoplay(resume);$('watchAgain').textContent=lang?'Watch The Watchers · 7:00 ↗':'觀看《守夜的人》 · 7:00 ↗';document.documentElement.lang=lang?'en':'zh-Hant';
+ autoplay(resume);$('watchAgain').textContent=lang?'Watch The Watchers · 7:00 ↗':'觀看《守夜的人》 · 7:00 ↗';$('supportLink').textContent=lang?'Give with gratitude ›':'感恩支持奉獻 ›';document.documentElement.lang=lang?'en':'zh-Hant';
  for(const id of ['news','title','fear','tidings','lref','soundTitle','about','pick','remove','close'])$(id).textContent=m[id];
  $('text0').hidden=!!lang;$('text1').hidden=!lang;
  for(const id of ['home','music','full']){$(id).title=m[id];$(id).setAttribute('aria-label',m[id])}
