@@ -147,13 +147,13 @@ and the entire team at Golden Lampstand</p><p class="body">Christmas 2026</p></s
 </main>
 <footer><button id="back" hidden></button><div id="dots" aria-hidden="true"></div><button id="next" hidden></button></footer>
 <span id="status" role="status" aria-live="polite"></span></div>
-<dialog id="sound" aria-labelledby="soundTitle"><h3 id="soundTitle"></h3><p id="about"></p><input hidden type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg"><button id="pick"></button><p id="track" role="status"></p><audio id="audio" controls hidden></audio><button id="remove" hidden></button><button id="close"></button></dialog>
+<dialog id="sound" aria-labelledby="soundTitle"><h3 id="soundTitle"></h3><p id="about"></p><input hidden type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg"><button id="pick"></button><p id="track" role="status"></p><audio id="audio" src="silent-night.mp3" loop preload="auto" controls></audio><button id="remove" hidden></button><button id="close"></button></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), narrow=matchMedia('(max-width:860px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
 const messages=[
-{home:'回到信封',music:'音樂設定',full:'全螢幕',cover:'打開賀卡',news:'聖誕喜訊',title:'普世歡騰',fear:'「不要懼怕！',tidings:'我報給你們大喜的信息，是關乎萬民的。」',lref:'路加福音 2:10',hope:'在盼望中迎接新年',heading:'基督已來，\n基督還要再來。',soundTitle:'選擇配樂',about:'可選用裝置上的音樂。只在本機播放，不會上傳或寫入賀卡。關閉賀卡後，選擇會清除。',pick:'選取音樂',remove:'移除',close:'返回賀卡',error:'無法播放，請換一個音訊檔。',picture:'晨光中，牧羊人來到馬槽前。',prev:'上一頁',start:'信封',again:'重新欣賞',read:'閱讀家書',name:'救主已降生'},
-{home:'Return to envelope',music:'Music settings',full:'Full screen',cover:'Open card',news:'GOOD NEWS OF GREAT JOY',title:'Joy to the World',fear:'“Don’t be afraid,',tidings:'for behold, I bring you good news of great joy which will be to all the people.”',lref:'Luke 2:10',hope:'HOPE FOR 2027',heading:'Christ has come.\nChrist will come again.',soundTitle:'Choose music',about:'Play music from your device. It stays on this device and is forgotten when you close the card.',pick:'Choose audio',remove:'Remove',close:'Back to card',error:'Unable to play this file. Please try another.',picture:'Shepherds gather at the manger in the morning light.',prev:'Back',start:'Envelope',again:'Replay',read:'Read letter',name:'The Savior Is Born'}];
+{home:'回到信封',music:'音樂設定',full:'全螢幕',cover:'打開賀卡',news:'聖誕喜訊',title:'普世歡騰',fear:'「不要懼怕！',tidings:'我報給你們大喜的信息，是關乎萬民的。」',lref:'路加福音 2:10',hope:'在盼望中迎接新年',heading:'基督已來，\n基督還要再來。',soundTitle:'配樂',about:'《平安夜》Silent Night。可用下方控制暫停、繼續、靜音、調音量與重播。',pick:'選取音樂',remove:'移除',close:'返回賀卡',error:'無法播放，請換一個音訊檔。',picture:'晨光中，牧羊人來到馬槽前。',prev:'上一頁',start:'信封',again:'重新欣賞',read:'閱讀家書',name:'救主已降生'},
+{home:'Return to envelope',music:'Music settings',full:'Full screen',cover:'Open card',news:'GOOD NEWS OF GREAT JOY',title:'Joy to the World',fear:'“Don’t be afraid,',tidings:'for behold, I bring you good news of great joy which will be to all the people.”',lref:'Luke 2:10',hope:'HOPE FOR 2027',heading:'Christ has come.\nChrist will come again.',soundTitle:'Music',about:'Silent Night. Use the controls below to pause, resume, mute, adjust volume, or replay.',pick:'Choose audio',remove:'Remove',close:'Back to card',error:'Unable to play this file. Please try another.',picture:'Shepherds gather at the manger in the morning light.',prev:'Back',start:'Envelope',again:'Replay',read:'Read letter',name:'The Savior Is Born'}];
 let timer=0;
 function autoplay(on){
  clearTimeout(timer);timer=0;
@@ -167,7 +167,7 @@ function autoplay(on){
  if(active)timer=setTimeout(()=>{show(page+1);autoplay(true)},page===1?7500:8500)
 }
 $('auto').onclick=()=>autoplay(!timer);
-let lang=0,page=0,busy=false,src='',touch=null;
+let lang=0,page=0,busy=false,src='silent-night.mp3',touch=null;$('music').classList.add('has');$('track').textContent='Silent Night';$('pick').hidden=$('remove').hidden=true;
 for(const link of ['film','watchAgain','video0','video1'])$(link).addEventListener('click',()=>{autoplay(false);audio.pause()});
 const audio=$('audio'),end=()=>narrow.matches?3:2;
 function show(p,animate=true){
