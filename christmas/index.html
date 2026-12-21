@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#08172c"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src blob: data:">
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#08172c"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src 'self' blob: data:">
 <title>聖誕賀卡 · Christmas 2026 · 守夜的人 The Watchers</title>
 <style>
 *{box-sizing:border-box}html{--gold:#efd29a;--red:#893c2d;--ink:#38271d;--paper:linear-gradient(125deg,#fff9ec,#f5e7cd);--serif:Georgia,'Songti TC','Noto Serif TC','PMingLiU',serif;background:#08172c;color:#fff4da;font-family:var(--serif);-webkit-text-size-adjust:100%}body{margin:0}button,select{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0;touch-action:manipulation}button{min-height:42px;transition:color .25s,background .25s}button:hover{color:#fff}button:focus-visible,select:focus-visible{outline:3px solid #d59a48;outline-offset:4px}button:disabled{opacity:.4;cursor:default}[hidden]{display:none!important}svg{display:block}#night,#dawn,#sky,.hills{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#night{background:radial-gradient(ellipse at 50% 105%,#bc8961 0%,#41617b 29%,#152f4b 60%,#061327 95%)}#dawn{background:radial-gradient(ellipse at 55% 100%,#f2c28e 0%,#a76451 32%,#38304a 66%,#111e35 95%);opacity:0;transition:opacity 1.8s}body.open #dawn{opacity:1}.hills{inset:auto 0 0;height:27vh;opacity:.82}#app{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;isolation:isolate}header,footer{display:flex;align-items:center;width:100%;padding:10px clamp(14px,4vw,68px);gap:12px;z-index:3}header{padding-top:max(env(safe-area-inset-top),10px);justify-content:space-between}header button,.tools{font:15px system-ui,sans-serif}.tools{display:flex;gap:6px;align-items:center}.tools button{min-width:42px;border-radius:50%;display:grid;place-items:center}.tools button:hover{background:#ffffff1c}.tools svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}#music.has{color:var(--gold);box-shadow:inset 0 0 0 1px #efd29a66}#switch{display:flex;gap:12px;align-items:center}#switch button{color:#e0e2e7}#switch button[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}main{flex:1;width:100%;display:grid;align-items:center;justify-items:center;perspective:1800px;padding:10px 0}#welcome{width:min(88vw,620px,85svh);text-align:center;animation:show 1s both}.date{font:500 clamp(12px,1.1vw,16px) Georgia,serif;letter-spacing:.31em;color:var(--gold);margin:0 auto clamp(24px,5svh,56px);display:flex;align-items:center;justify-content:center;gap:16px}.date:after,.date:before{content:'';height:1px;width:44px;background:#e7c49199}
@@ -204,7 +204,15 @@ function language(n){
 }
 function openCard(l){
  if(busy||page)return;lang=l;busy=true;$('welcome').classList.add('unseal');
- if(src&&!audio.error&&!audio.dataset.paused)audio.play().catch(()=>{});
+ // Use the existing player directly inside the opening gesture, before animation.
+ if(src&&!audio.dataset.paused){
+   if(audio.error)audio.load();
+   audio.play().catch(err=>{
+     if(err.name==='AbortError')return;
+     $('track').textContent=lang?'Tap Play to start the music.':'請按播放鍵開始音樂。';
+     if(!$('sound').open)$('sound').showModal();
+   });
+ }
  setTimeout(()=>{show(1);$('welcome').classList.remove('unseal');busy=false},still.matches?0:1190);
 }
 function home(){if(busy)return;audio.pause();if(audio.readyState)audio.currentTime=0;show(0);resize()}
@@ -419,19 +427,5 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-</template><script>
-(function(){
- var song=null,started=false;
- function playSong(){
-   if(started&&song&&!song.paused)return;
-   if(!song){song=new Audio('silent-night.mp3');song.loop=true;}
-   started=true;
-   song.play().catch(function(){started=false;});
- }
- document.addEventListener('pointerdown',function(){playSong();},true);
- document.addEventListener('click',function(e){
-   if(e.target.closest&&e.target.closest('a[href*="video.wordnspirit"]')){if(song)song.pause();}
- },true);
-})();
-</script>
+</template>
 </body></html>
