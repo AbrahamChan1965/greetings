@@ -1,0 +1,21 @@
+name: Check New Year letter languages
+on:
+  pull_request:
+    paths:
+      - 'newyear-2027/**'
+      - 'tools/newyear_locales.py'
+      - '.github/workflows/newyear-locales.yml'
+  push:
+    paths:
+      - 'newyear-2027/**'
+      - 'tools/newyear_locales.py'
+      - '.github/workflows/newyear-locales.yml'
+
+permissions:
+  contents: read
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/newyear_locales.py --check
