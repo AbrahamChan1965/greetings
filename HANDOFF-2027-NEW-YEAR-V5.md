@@ -5,6 +5,36 @@
 
 先讀 [原交接稿](HANDOFF-2027-NEW-YEAR.md)、[Issue #4 的設計複核](https://github.com/AbrahamChan1965/greetings/issues/4#issuecomment-8197135666)、[原始設計文件](https://docs.google.com/document/d/1wiz-vKAVY1TbDDfCF9RpmvLJ3QiW2zpORCdpXmTT_h8/edit) 與 [聖誕 V4 實驗](christmas/share-v4/README.md)。本稿更新封面方向與分工，保留舊稿供追溯。預計入口 `/2027-new-year/` 尚未上線。
 
+## 12/29 補充｜收件人在聊天視窗就收到邀請
+
+**Abe 已定方向**：預覽本身是一封短邀請。點開前就能看出這封家書寫給誰、送上甚麼祝福、如何讀信。不要從年度報告或回顧 2026 開始。稱呼照定稿，正文不動。以下是 Codex 提案，待 Muse 評議與 Abe 終審。
+
+### 可直接試排的隨訊文字
+繁中
+
+> 親愛的家人、同工和同行天路的弟兄姊妹：
+>
+> 2027 新年平安！我們寫了一封家書送給您，想和您分享過去一年的恩典與新一年的盼望。請點開這封信。
+
+English
+
+> Dear family, co-workers, and brothers and sisters on the heavenly road,
+>
+> Happy New Year, and grace and peace to you. We’ve written you a letter to share what we’re grateful for and what we hope for in 2027. Please open it here.
+
+每則末行單獨放同語正式網址。繁中、英文稱呼依 Drive 定稿。簡中等講員轉交 Claude 確認。隨訊為邀請草案，勿代換信件首段。
+
+### 三種顯示情況
+1. **只見標題**。OG 與 Twitter 標題使用「2027 新年平安！請打開寫給您的家書」／「Happy New Year 2027! Open our letter to you」。分享摘要採「親愛的家人、同工和同行天路的弟兄姊妹，邀請您與我們一同回望恩典，展望新年。」英文用「Join us in giving thanks for the past year and looking ahead with hope.」。網頁與信件標題仍用原主題。
+2. **只見圖片**。紅梅分享圖保留書法與祝語，試加一行低調的「給您的一封家書」／「A letter for you」。避免假按鈕。若縮圖字太小，優先保住主題和祝語。微信另版用真實 QR 與「長按識別，打開家書」。
+3. **只有文字或網址**。預設分享「邀請＋網址」，另提供只複製網址。不能假定平台會顯示摘要；純網址若無預覽就無法傳達邀請。測試完整邀請與短句「2027 新年平安！有一封家書送給您，請點開。」各配網址。避免同一段長文在訊息和預覽重複。
+
+### 打開之後
+同一網址先顯示紅梅封面，首屏可立即點「打開家書」或直接上滑讀信。雪花、字型、音樂、影片均不阻塞。一次翻頁後見稱呼和問安。沿用 [Claude Code 評議](https://github.com/AbrahamChan1965/greetings/issues/4#issuecomment-8199595450)。[一分鐘短片提案](https://github.com/AbrahamChan1965/greetings/issues/4#issuecomment-8209556388) 暫置線鉈段後，點播可略過，位置待議。
+
+### Muse 會診與驗收
+WhatsApp、Messenger、LINE、微信、SMS／iMessage 分別比較隨訊加網址與單獨貼網址。記錄截圖、標題截斷處、是否出圖、點擊後語言、能否立即讀信。先看聊天截圖三秒，能否說出「這是給我的新年家書，點開就能讀」？三秒是設計測試目標，非平台承諾。未實測不標通過。
+
 ## 共同設計決定
 - 構想「翻過這一年」。年度主題「靠主的靈成事」／「靠主的灵成事」／「By the Spirit」，取意於撒迦利亞書 4:6，不當作逐字引文。保留「成事」。祝語「2027 新年蒙恩」／「Happy New Year 2027」。各語言獨立成版。經文出處、機構與署名放內頁，封面先保留主題與祝福。
 - 視覺母稿為 Abe 在對話中選中的 `Apricot-gold plum blossom New Year card.png`，本次未附圖。開始製作前核對原圖。保留墨藍行書的筆勢、杏金紙紋、右下向左伸展的朱紅梅枝及朱紅祝語。英文採有筆勢且易讀的藝術手寫字。逐字校對繁簡字形，尤其「靈」。英文與簡中紅梅版待設計。
