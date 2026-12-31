@@ -4,7 +4,7 @@
 <meta property="og:description" content="新年平安！基督燈台協會寫了一封家書送給您。邀請您一起回望恩典、展望新年。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://greetings.wordnspirit.com/newyear-2027/">
-<meta property="og:image" content="https://greetings.wordnspirit.com/newyear-2027/assets/share-zh-b9e1f11cfa.jpg">
+<meta property="og:image" content="https://greetings.wordnspirit.com/newyear-2027/assets/share-zh-fc2d405bab.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="靠主的靈成事 · 基督燈台協會祝您 · 2027 新年蒙恩">
@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027 新年家書｜靠主的靈成事">
 <meta name="twitter:description" content="新年平安！基督燈台協會寫了一封家書送給您。邀請您一起回望恩典、展望新年。">
-<meta name="twitter:image" content="https://greetings.wordnspirit.com/newyear-2027/assets/share-zh-b9e1f11cfa.jpg">
+<meta name="twitter:image" content="https://greetings.wordnspirit.com/newyear-2027/assets/share-zh-fc2d405bab.jpg">
 <meta name="twitter:image:alt" content="靠主的靈成事 · 基督燈台協會祝您 · 2027 新年蒙恩">
 <!-- META END -->
 <style>
@@ -62,26 +62,71 @@ footer{font-size:21px}
 #musicBtn.show{display:block}
 footer .replay{display:inline-block;margin-top:14px;background:none;border:1px solid #d7b880;color:#8a321b;border-radius:40px;padding:10px 24px;cursor:pointer;position:static}
 
-/* One cover composition; the greeting text follows the selected language. */
-.art{container-type:inline-size}
-.cover-copy{position:absolute;top:24%;left:7%;right:7%;color:#293342}
-.cover-copy h1{font-size:13cqw;line-height:1.14;letter-spacing:.04em;color:#192839;margin:0 0 2.9cqw}
-.cover-copy .en h1{font-size:14cqw;letter-spacing:0}
-.cover-copy .sender,.cover-copy .greeting,.cover-copy .verse{margin:0}
-.cover-copy .sender{font-size:4.75cqw;line-height:1.4;color:#562414}
-.cover-copy .en .sender{font-size:4.15cqw}
-.cover-copy .greeting{font-size:6.25cqw;color:#802319;margin-top:1.1cqw}
-.cover-copy .en .greeting{font-size:6.3cqw}
-.cover-copy .verse{font-size:2.75cqw;color:#542b18;margin-top:3.6cqw}
-#card .invite .recipient{margin:0 auto .55em}
-#card .invite .share-actions{display:flex;justify-content:center;align-items:center;gap:6px 17px;flex-wrap:wrap;margin-top:13px}
-#card .invite .share-actions a,#card .invite .share-actions button{position:static;display:inline-block;background:none;color:#ffecc6;text-decoration:underline;text-underline-offset:4px;padding:7px 3px;box-shadow:none;font:inherit;font-size:.73em;border:0}
+
+/* Coastal Dawn cover and invitation. */
+#card {
+  color:#283e46;
+  background:radial-gradient(ellipse at 22% 16%,#f9d4b3 0,transparent 64%),
+             linear-gradient(125deg,#f2c39f,#f9e8d9 52%,#edf0e8);
+  gap:clamp(20px,5vw,78px);
+  padding:51px 20px 23px;
+}
+#card > nav { background:#fff9ef; box-shadow:0 1px 12px #53382315; }
+#card > nav button{ color:#264652; }
+#card > nav button[aria-pressed=true] { background:#244651; color:#fff8ec; }
+#card > canvas { z-index:-1; opacity:.48; }
+#card .art {
+  width:min(43vw,56svh,432px);
+  container-type:inline-size;
+  box-shadow:0 20px 56px #47362d32;
+  border-radius:3px;
+  overflow:hidden;
+}
+#card .art img { display:block; width:100%; height:auto; mask-image:none; }
+.cover-copy{
+  position:absolute;top:8.6%;left:12%;right:6%;
+  text-align:left;color:#244651;
+  font-family:"Noto Serif CJK TC","Songti TC",Iansui,serif;
+}
+.cover-copy .zh{font-family:"Noto Serif CJK TC","Songti TC",Iansui,serif;}
+.cover-copy .sc{font-family:"Noto Serif CJK SC","Songti SC",Wenkai,serif;}
+.cover-copy .en{font-family:Georgia,Kalam,serif;}
+.cover-copy h1{margin:0;font-size:11cqw;line-height:1.24;font-weight:700;letter-spacing:.08em;color:inherit}
+.cover-copy .en h1{font-size:12.3cqw;font-weight:600;letter-spacing:-.02em}
+.cover-copy .sender{margin:4.1cqw 0 1.1cqw;font-size:3.75cqw;font-weight:500;line-height:1.4;letter-spacing:.12em}
+.cover-copy .en .sender{font-size:3.7cqw;letter-spacing:normal}
+.cover-copy .greeting{margin:0;color:#834d2d;font-size:6.14cqw;font-weight:600;letter-spacing:.12em;line-height:1.3}
+.cover-copy .en .greeting{font-size:5.85cqw;letter-spacing:normal}
+.cover-copy .verse{display:none}
+#card .invite { width:min(100%,430px); padding:0; line-height:1.55; }
+#card .invite .recipient{margin:0 auto .72em}
+#card .invite p { margin-bottom:1.18em; }
+#card .invite [data-letter] { background:#244651; color:#fff8ec; box-shadow:0 5px 13px #193d432a; }
+#card .invite .film-link { margin-top:11px; color:#244651; }
+#card .invite .share-actions{
+  display:flex;justify-content:center;align-items:center;gap:6px 17px;flex-wrap:wrap;margin-top:11px;
+}
+#card .invite .share-actions a,#card .invite .share-actions button{
+  position:static;display:inline-block;background:none;color:#294c53;text-decoration:underline;
+  text-underline-offset:4px;padding:7px 3px;box-shadow:none;font:inherit;font-size:.74em;border:0;
+}
 #card .invite .share-actions a::before{content:none}
-#share-status{padding-top:.45em;font-size:.76em;color:#ffe9bf}
-#share-link{width:min(100%,330px);border:1px solid #9f633e;background:#fff2d9;color:#512416;padding:8px;border-radius:4px}
-@media(max-width:540px){#card{justify-content:flex-start}#card .art{width:min(100%,57svh)}#card .invite{padding-top:2px}#card .invite .share-actions{margin-top:4px}}
+#share-status{padding-top:.3em;font-size:.76em;color:#294c53}
+#share-link{width:min(100%,330px);border:1px solid #6a8383;background:#fff9ef;color:#244651;padding:8px;border-radius:4px}
+@media(max-width:759px), (max-aspect-ratio:1/1) {
+  #card{justify-content:flex-start;gap:18px;padding:55px 14px 20px;}
+  #card .art{width:min(88vw,43svh,405px);}
+  #card .invite{font-size:clamp(17px,4.45vw,20px);}
+  #card .invite .recipient{margin-bottom:.43em;}
+  #card .invite p{margin-bottom:.8em;}
+  #card .invite [data-letter]{padding:9px 25px;}
+  #card .invite .film-link{margin-top:5px;padding:5px;}
+  #card .invite .share-actions{margin-top:4px;}
+}
 </style>
-<header id="card" data-share-root="../"><nav><button lang="zh-Hant" onclick="swap(this.lang)">繁中</button><button lang="zh-Hans" onclick="swap(this.lang)">简中</button><button lang="en" onclick="swap(this.lang)">English</button></nav><div class="art"><img alt="" src="../assets/plum-cover.jpg"><div class="cover-copy"><!-- COVER START -->
+<header id="card" data-share-root="../"><nav><button lang="zh-Hant" onclick="swap(this.lang)">繁中</button><button lang="zh-Hans" onclick="swap(this.lang)">简中</button><button lang="en" onclick="swap(this.lang)">English</button></nav><div class="art"><!-- ART START -->
+<img alt="" src="../assets/coastal-dawn-cover.jpg" width="912" height="1368">
+<!-- ART END --><div class="cover-copy"><!-- COVER START -->
 <div class="zh"><h1>靠主的靈成事</h1><p class="sender">基督燈台協會祝您</p><p class="greeting">2027 新年蒙恩</p><p class="verse">撒迦利亞書 4:6</p></div>
 <div class="sc"><h1>靠主的灵成事</h1><p class="sender">基督灯台协会祝您</p><p class="greeting">2027 新年蒙恩</p><p class="verse">撒迦利亚书 4:6</p></div>
 <div class="en"><h1>By the Spirit</h1><p class="sender">The Golden Lampstand Association wishes you</p><p class="greeting">A Blessed New Year in 2027</p><p class="verse">Zechariah 4:6</p></div>
@@ -155,9 +200,9 @@ const newYearShare = {"zh":{"subject":"2027 新年家書｜靠主的靈成事","
 /* SHARE END */
 
 const newYearLanguages = {
-  'zh-Hant': {key:'zh', title:'2027 新年家書', nav:'家書語言', music:'音樂', film:'短片', previous:'上一頁', next:'下一頁', photo:'相片', lastPhoto:'上一張相片', nextPhoto:'下一張相片', close:'關閉', share:'分享連結', copied:'已複製繁中分享連結。', copyHelp:'請複製下方的繁中連結。'},
-  'zh-Hans': {key:'sc', title:'2027 新年家书', nav:'家书语言', music:'音乐', film:'短片', previous:'上一页', next:'下一页', photo:'照片', lastPhoto:'上一张照片', nextPhoto:'下一张照片', close:'关闭', share:'分享链接', copied:'已复制简中分享链接。', copyHelp:'请复制下方的简中链接。'},
-  en: {key:'en', title:'2027 New Year Letter', nav:'Letter language', music:'Music', film:'Film', previous:'Previous page', next:'Next page', photo:'Photo', lastPhoto:'Previous photo', nextPhoto:'Next photo', close:'Close', share:'Sharing link', copied:'English sharing link copied.', copyHelp:'Copy the English link below.'}
+  'zh-Hant': {key:'zh',alt:'晨光中的河口，遠岸有燈塔和長斜屋頂的房子，人子立在七座金燈台中間。', title:'2027 新年家書', nav:'家書語言', music:'音樂', film:'短片', previous:'上一頁', next:'下一頁', photo:'相片', lastPhoto:'上一張相片', nextPhoto:'下一張相片', close:'關閉', share:'分享連結', copied:'已複製繁中分享連結。', copyHelp:'請複製下方的繁中連結。'},
+  'zh-Hans': {key:'sc',alt:'晨光中的河口，远岸有灯塔和长斜屋顶的房子，人子立在七座金灯台中间。', title:'2027 新年家书', nav:'家书语言', music:'音乐', film:'短片', previous:'上一页', next:'下一页', photo:'照片', lastPhoto:'上一张照片', nextPhoto:'下一张照片', close:'关闭', share:'分享链接', copied:'已复制简中分享链接。', copyHelp:'请复制下方的简中链接。'},
+  en: {key:'en',alt:'At sunrise, the Son of Man stands among seven golden lampstands. A lighthouse and a New England saltbox house are on the far shore.', title:'2027 New Year Letter', nav:'Letter language', music:'Music', film:'Film', previous:'Previous page', next:'Next page', photo:'Photo', lastPhoto:'Previous photo', nextPhoto:'Next photo', close:'Close', share:'Sharing link', copied:'English sharing link copied.', copyHelp:'Copy the English link below.'}
 };
 const copyControl = document.getElementById('share-copy');
 const shareAddress = document.getElementById('share-link');
@@ -169,6 +214,7 @@ function swap(locale, updateUrl = true) {
   if (!language) return;
   const key = language.key;
   document.documentElement.lang = locale;
+  document.querySelector('.art img').alt = language.alt;
   const themeTitle = document.querySelector('.cover-copy .' + key + ' h1').textContent;
   document.title = locale === 'en' ? themeTitle + ' | ' + language.title : language.title + ' · ' + themeTitle;
   document.querySelectorAll('nav').forEach(nav => nav.setAttribute('aria-label', language.nav));

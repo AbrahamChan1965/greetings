@@ -15,6 +15,7 @@ from tempfile import TemporaryDirectory
 
 SITE = Path(__file__).resolve().parent.parent / "newyear-2027"
 DATA = SITE / "letter-locales.json"
+COVER_ART = Path("assets/coastal-dawn-cover.jpg")
 LOCALES = {"zh": "zh-Hant", "sc": "zh-Hans", "en": "en"}
 DEPLOYMENT = "https://greetings.wordnspirit.com/newyear-2027/"
 COVER_FIELDS = ("title", "sender", "greeting", "verse")
@@ -53,13 +54,18 @@ def json_script(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def embedded(path, mime):
+    encoded = base64.b64encode(path.read_bytes()).decode()
+    return f"data:{mime};base64,{encoded}"
+
+
 def image_path(data, lang, portrait=False):
-    asset = SITE / "assets/plum-cover.jpg"
+    asset = SITE / COVER_ART
     fonts = [SITE / f"book/media-{i}.woff2" for i in range(3)]
     digest = hashlib.sha256()
     phrases = [data["cover"][key][lang] for key in COVER_FIELDS]
     digest.update(json_script(phrases).encode())
-    digest.update(b"portrait-v1" if portrait else b"landscape-v1")
+    digest.update(b"coastal-portrait-v1" if portrait else b"coastal-landscape-v2")
     for path in [asset, *fonts]:
         digest.update(path.read_bytes())
     postfix = "wechat" if portrait else lang
@@ -135,6 +141,10 @@ def page_outputs(data):
     for path in [SITE / "index.html", SITE / "book/index.html"]:
         current = path.read_text()
         current = generated(current, "META", default_meta, "<!--", "-->")
+        art = (embedded(SITE / COVER_ART, "image/jpeg") if path.parent == SITE
+               else f"../{COVER_ART.as_posix()}")
+        art_tag = f'<img alt="" src="{art}" width="912" height="1368">'
+        current = generated(current, "ART", art_tag, "<!--", "-->")
         current = generated(current, "COVER", covers, "<!--", "-->")
         current = generated(current, "SHARE", f"const newYearShare = {json_script(mail)};", "/*", "*/")
         current = generated(current, "LETTER", f"const letters={json_script(letters)};", "/*", "*/")
@@ -150,27 +160,52 @@ def render_share_image(data, lang, portrait, path):
     if not browser or not node:
         raise RuntimeError("Chromium, Node.js and Playwright are needed when cover text changes")
     width, height = (768, 1024) if portrait else (1200, 630)
-    def embedded(path, mime):
-        return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
-    paper = embedded(SITE / "assets/plum-cover.jpg", "image/jpeg")
-    fonts = {name:embedded(SITE / f"book/media-{i}.woff2", "font/woff2")
-             for i,name in enumerate(("Iansui","Kalam","Wenkai"))}
-    faces = "".join(f'@font-face{{font-family:{name};src:url("{uri}")}}' for name, uri in fonts.items())
-    font = {"zh":"Iansui","sc":"Wenkai","en":"Kalam"}[lang]
-    geometry = ("padding-top:206px;background-size:cover;background-position:center"
-                if portrait else "padding-top:54px;background-size:100% auto;background-position:center 76%")
-    title_size = 83 if portrait else 101
+    artwork = embedded(SITE / COVER_ART, "image/jpeg")
+    faces = "".join(
+        f'@font-face{{font-family:{name};src:url("{embedded(SITE / f"book/media-{i}.woff2", "font/woff2")}")}}'
+        for i, name in enumerate(("Iansui", "Kalam", "Wenkai"))
+    )
+    font = {
+        "zh": '"Noto Serif CJK TC",Iansui,serif',
+        "sc": '"Noto Serif CJK SC",Wenkai,serif',
+        "en": 'Georgia,Kalam,serif',
+    }[lang]
+    if portrait:
+        geometry = """
+main { background:#f8dcc3; }
+.artwork { inset:0; background-size:cover; background-position:center 60%; }
+.copy { position:relative; top:7%; left:11%; width:82%; }
+h1 { font-size:80px; }
+.sender { font-size:30px; }
+.greeting { font-size:47px; }
+"""
+    else:
+        geometry = """
+main { background:linear-gradient(110deg,#fce9d4,#f6d3b1); }
+.artwork {
+  left:46%; right:0; top:0; bottom:0; background-size:cover;
+  background-position:center 79%; mask-image:linear-gradient(to right,transparent,#000 18%);
+}
+.copy { position:absolute; left:6%; width:44%; top:50%; transform:translateY(-50%); }
+h1 { font-size:68px; }
+.sender { font-size:27px; text-wrap:balance; }
+html[lang=en] .sender { font-size:24px; }
+.greeting { font-size:39px; }
+"""
     markup = f"""<!doctype html><html lang="{LOCALES[lang]}"><meta charset=utf-8>
 <style>
 {faces}
-*{{box-sizing:border-box}}body{{margin:0;color:#222c3b}}
-main{{width:{width}px;height:{height}px;background-image:url("{paper}");{geometry};
-font-family:{font},Iansui,serif;text-align:center}}
-h1,p{{font-weight:400;margin:0}}h1{{font-size:{title_size}px;line-height:1.15;color:#192839}}
-.sender{{font-size:{36 if lang != 'en' else 32}px;line-height:1.3;color:#552213;margin-top:16px}}
-.greeting{{font-size:{49 if lang != 'en' else 48}px;line-height:1.15;color:#802319;margin-top:4px}}
-.verse{{font-size:21px;color:#502717;margin-top:19px}}
-</style><main>{cover_markup(data,lang)}</main></html>"""
+*{{box-sizing:border-box}}
+body{{margin:0}}
+main{{width:{width}px;height:{height}px;position:relative;overflow:hidden;font-family:{font};color:#244651}}
+.artwork{{position:absolute;background-image:url("{artwork}");background-repeat:no-repeat}}
+h1,p{{margin:0}}h1{{font-weight:700;line-height:1.13;letter-spacing:.06em}}
+html[lang=en] h1{{letter-spacing:-.02em}}
+.sender{{line-height:1.3;margin-top:23px}}
+.greeting{{line-height:1.18;color:#834d2d;font-weight:600;margin-top:6px}}
+.verse{{display:none}}
+{geometry}
+</style><main><div class="artwork"></div><div class="copy">{cover_markup(data,lang)}</div></main></html>"""
     with TemporaryDirectory(dir=SITE / "assets") as folder:
         temporary = Path(folder)
         source = temporary / "card.html"
