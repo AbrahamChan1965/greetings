@@ -47,7 +47,38 @@ footer{font-size:21px}
 #musicBtn.show{display:block}
 footer .replay{display:inline-block;margin-top:14px;background:none;border:1px solid #d7b880;color:#8a321b;border-radius:40px;padding:10px 24px;cursor:pointer;position:static}
 </style>
-<header id="card"><nav><button lang="zh-Hant" onclick="swap(this.lang)">繁中</button><button lang="zh-Hans" onclick="swap(this.lang)">简中</button><button lang="en" onclick="swap(this.lang)">English</button></nav><div class="art"><img alt="靠主的靈成事 · 2027 新年蒙恩" src="media-3.png"><em>By the Spirit</em><small>ZECHARIAH &nbsp; 4 : 6</small></div><canvas></canvas>
+
+<style>
+#card .art{position:relative;width:min(42vw,56svh,432px);container-type:inline-size;
+  box-shadow:0 17px 48px #2a140e45;border-radius:3px;overflow:hidden}
+#card .art img{display:block;mask-image:none;width:100%;height:auto}
+#card .coastal-title{position:absolute;top:8.6%;left:12%;right:6%;text-align:left;
+  color:#244651;font-family:"Noto Serif CJK TC","Songti TC",Iansui,serif}
+#card .coastal-title .zh{font-family:"Noto Serif CJK TC","Songti TC",Iansui,serif}
+#card .coastal-title .sc{font-family:"Noto Serif CJK SC","Songti SC",Wenkai,serif}
+#card .coastal-title .en{font-family:Georgia,Kalam,serif}
+#card .coastal-title strong{display:block;font-size:11cqw;line-height:1.24;
+  letter-spacing:.08em;font-weight:700}
+#card .coastal-title .en strong{font-size:12.3cqw;letter-spacing:-.02em}
+#card .coastal-title p{margin:4.1cqw 0 1.1cqw;font-size:3.75cqw;line-height:1.4;
+  font-weight:500;letter-spacing:.12em}
+#card .coastal-title .en p{font-size:3.7cqw;letter-spacing:normal}
+#card .coastal-title .blessing{margin:0;color:#834d2d;font-size:6.14cqw;
+  font-weight:600;letter-spacing:.12em;line-height:1.3}
+#card .coastal-title .en .blessing{font-size:5.85cqw;letter-spacing:normal}
+@media(max-width:759px), (max-aspect-ratio:1/1){
+  #card .art{width:min(88vw,43svh,405px)}
+}
+@media(max-width:540px){
+  #card{padding-top:54px}
+}
+</style>
+<header id="card"><nav><button lang="zh-Hant" onclick="swap(this.lang)">繁中</button><button lang="zh-Hans" onclick="swap(this.lang)">简中</button><button lang="en" onclick="swap(this.lang)">English</button></nav><div class="art"><img alt="靠主的靈成事 · 2027 新年蒙恩" src="../assets/coastal-dawn-cover.jpg" width="912" height="1368">
+<div class="coastal-title">
+  <div class="zh"><strong>靠主的靈成事</strong><p>基督燈台協會祝您</p><p class="blessing">2027 新年蒙恩</p></div>
+  <div class="sc"><strong>靠主的灵成事</strong><p>基督灯台协会祝您</p><p class="blessing">2027 新年蒙恩</p></div>
+  <div class="en"><strong>By the Spirit</strong><p>The Golden Lampstand Association wishes you</p><p class="blessing">A Blessed New Year in 2027</p></div>
+</div></div><canvas></canvas>
 <div class="invite"><div class="zh">親愛的家人、同工和同行天路的弟兄姊妹：<h1>2027 新年快樂</h1><p>謝謝您陪我們走過二〇二六年。<br>有一封家書，想送給您。</p><a href="#letter" data-letter>打開家書</a><a class="film-link" href="#film" data-film>先看短片 · 54 秒</a></div><div class="sc">亲爱的家人、同工和同行天路的弟兄姊妹：<h1>2027 新年快乐</h1><p>谢谢您陪我们走过二〇二六年。<br>有一封家书，想送给您。</p><a href="#letter" data-letter>打开家书</a><a class="film-link" href="#film" data-film>先看短片 · 54 秒</a></div><div class="en">Dear family, co-workers, and brothers and sisters on the heavenly road,<h1>Happy New Year!</h1><p>Thank you for walking with us in 2026.<br>We wrote this letter for you.</p><a href="#letter" data-letter>Open our letter</a><a class="film-link" href="#film" data-film>Watch the film · 54s</a></div></div></header>
 <section id="film" aria-hidden="true"><span hidden id="err" style="color:white">影片暫時無法播放 · Film unavailable</span><video id="filmVideo" muted controls playsinline preload="none" poster="https://pub-a701b1be21e84e0e8768c23870efeeff.r2.dev/newyear-2027/poster.jpg" data-src="https://pub-a701b1be21e84e0e8768c23870efeeff.r2.dev/newyear-2027/film-54s-subtitled-v3.mp4"></video><div class="row"><a href="#letter" id="filmToLetter"><span class="zh">直接讀信</span><span class="sc">直接读信</span><span class="en">Read the letter</span></a><button type="button" id="filmClose"><span class="zh">回到賀卡</span><span class="sc">回到贺卡</span><span class="en">Back to card</span></button></div></section>
 <audio id="theme" preload="none" src="https://pub-a701b1be21e84e0e8768c23870efeeff.r2.dev/newyear-2027/by-the-spirit-v2.mp3"></audio>
