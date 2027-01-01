@@ -573,7 +573,6 @@ function statusBar(){
  el('prev').disabled=pos===0;el('next').disabled=pos+spread>=pages.length;
  el('mode').disabled=stage.clientHeight<400;el('mode').textContent=stream?tr('翻頁','翻页','Flip'):tr('連讀','连读','Scroll');
  el('home').textContent=tr('封面','封面','Cover');
- try{localStorage.setItem('ny27.page',JSON.stringify([pages[pos].ch,pos-pages.findIndex(x=>x.ch===pages[pos].ch)]))}catch{}
 }
 stage.onscroll=()=>{if(!stage.classList.contains('stream'))return;let i=pages.findLastIndex(x=>x.offsetTop<=stage.scrollTop+stage.clientHeight*.38);if(i>=0){pos=i;statusBar()}}
 function startTurn(dir){
@@ -624,7 +623,7 @@ stage.onclick=e=>{if(blockClick){blockClick=false;return}let x=e.target.closest(
 document.addEventListener('keydown',e=>{if(!read()||film.classList.contains('open'))return;if(e.key==='Enter'&&e.target.matches('figure'))zoom(+e.target.dataset.photo);if(e.key.startsWith('Arrow')&&/Right|Left/.test(e.key)){let d=e.key==='ArrowRight'?1:-1;viewer.open?movePhoto(d):turn(d)}})
 let origin=swap;swap=function(l){let ch=pages[pos]?.ch||0;origin(l);lang=langs.indexOf(l);if(read())layout(ch)}
 document.querySelectorAll('#letter nav button').forEach(b=>b.onclick=()=>swap(b.lang))
-function enterBook(){if(read())return;let idx=[0,0];try{idx=JSON.parse(localStorage.getItem('ny27.page'))||idx}catch{}document.body.classList.add('reading');layout(...idx);document.fonts.ready.then(()=>{if(read()&&!drag)relayout()})}
+function enterBook(){if(read())return;document.body.classList.add('reading');layout(0,0);document.fonts.ready.then(()=>{if(read()&&!drag)relayout()})}
 function homeCard(){clearTimeout(filmTimer);document.body.classList.remove('reading');size();window.scrollTo(0,0)}
 document.querySelectorAll('[data-letter]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();enterBook()}))
 el('home').onclick=homeCard;el('watch').onclick=openFilm;
