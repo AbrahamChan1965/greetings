@@ -138,7 +138,24 @@ html[lang=zh-Hans] .leaf{font-family:Wenkai,Kalam,serif}
 @media(max-height:560px){.leaf{padding:10px 22px}.leaf h3{font-size:20px;margin:4px 0}.running{display:none}.copy{gap:6px}.copy figure img,.copy:has(>figure:only-child) figure img{max-height:33dvh}}
 
 .copy figcaption i{white-space:nowrap}
-@media(min-width:730px){#stage:not(.dual):not(.stream){max-width:690px}}
+
+.folio-mark{position:absolute;inset-inline:0;top:var(--mark-top);pointer-events:none;display:flex;align-items:center;justify-content:center;gap:11px;height:28px;color:#986b32;opacity:.69}
+.night .folio-mark{color:#edc182;opacity:.85}
+.folio-mark::before,.folio-mark::after{content:'';width:min(13%,52px);height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.folio-mark::after{transform:scaleX(-1)}
+.folio-mark>span{display:flex;align-items:center;justify-content:center}
+.folio-mark.full{height:54px;gap:16px}
+.folio-mark.full::before,.folio-mark.full::after{width:min(17%,70px)}
+.folio-mark.diamond i{width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+.folio-mark.lamps>span{gap:6px;align-items:end}
+.folio-mark.lamps i{position:relative;width:8px;height:18px;background:linear-gradient(currentColor,currentColor) center bottom/1px 11px no-repeat,linear-gradient(currentColor,currentColor) center bottom/7px 1px no-repeat,linear-gradient(currentColor,currentColor) center 6px/7px 1px no-repeat}
+.folio-mark.lamps i:nth-child(2n){height:21px}
+.folio-mark.lamps i:nth-child(4){height:24px}
+.folio-mark.lamps i::before{content:'';position:absolute;top:0;left:2px;width:4px;height:5px;border-radius:75% 25% 65% 55%;background:currentColor;transform:rotate(30deg)}
+.folio-mark.olive>span{position:relative;width:69px;height:22px;transform:rotate(-13deg);background:linear-gradient(90deg,transparent,currentColor 16%,currentColor 84%,transparent) center/100% 1px no-repeat}
+.folio-mark.olive i{position:absolute;left:calc(5px + var(--leaf)*11px);top:3px;width:14px;height:7px;border:1px solid currentColor;border-radius:0 95% 0 95%;transform:rotate(29deg)}
+.folio-mark.olive i:nth-child(2n){top:12px;transform:scaleY(-1) rotate(29deg)}
+.stream .folio-mark{display:none}@media(min-width:730px){#stage:not(.dual):not(.stream){max-width:690px}}
 #letter #watch,#letter #sound{min-width:51px}
 </style>
 <main id="letter"><div class="tools"><button id="home">⌂</button><nav><button lang="zh-Hant">繁中</button><button lang="zh-Hans">简中</button><button lang="en">English</button></nav><button id="mode"></button></div>
@@ -527,7 +544,22 @@ function layout(ch=pages[pos]?.ch||0,sub=0){
  pages.forEach((p,k)=>{
   p.querySelector('.folio span:last-child').textContent=String(k+1).padStart(2,'0');
   const copy=p.querySelector('.copy');
-  if(!stream&&!tiny&&copy.scrollHeight>copy.clientHeight)copy.style.overflowY='auto';
+  if(stream||tiny||p.ch===8||!copy.children.length)return;
+  stage.replaceChildren(p);
+  if(copy.scrollHeight>copy.clientHeight){copy.style.overflowY='auto';return}
+  const inkBottom=Math.max(...Array.from(copy.children,child=>child.getBoundingClientRect().bottom));
+  const space=copy.getBoundingClientRect().bottom-inkBottom-16;
+  if(space<60)return;
+  const full=space>=112;
+  const kind=full?(p.ch===4||p.ch===5?'olive':'lamps'):'diamond';
+  const mark=document.createElement('div');
+  mark.className='folio-mark '+kind+(full?' full':'');
+  mark.setAttribute('aria-hidden','true');
+  const shapes=kind==='olive'?6:full?7:1;
+  mark.innerHTML='<span>'+Array.from({length:shapes},(_,i)=>'<i style="--leaf:'+i+'"></i>').join('')+'</span>';
+  const markHeight=full?54:28;
+  mark.style.setProperty('--mark-top',Math.round(inkBottom-p.getBoundingClientRect().top+(space-markHeight)/2)+'px');
+  copy.after(mark);
  });
  let first=pages.findIndex(p=>p.ch===ch);pos=Math.max(0,first+Math.min(sub,pages.filter(p=>p.ch===ch).length-1));pos-=pos%spread;
  if(stream||tiny){stage.className='stream';stage.replaceChildren(...pages);stage.scrollTop=pages[pos].offsetTop}else draw();
