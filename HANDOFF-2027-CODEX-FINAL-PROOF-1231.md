@@ -32,7 +32,7 @@ Abe 指示：照片與字型修復先合併進家書；等 Codex 做最後一次
 
 ## 新增照片（2026-12-31 21:06 EST，Abe 指示）
 
-- Abe 提供一張 Zoom 合照（九人：Barbara Lachance、Stella Tse、Abraham Chan、3Q 領導力學院、Debbie Liu、Xenia、Robert Durbois、Belle Chu、Byron C），請 Codex 下載後加入修正版家書，位置與圖說三語請 Codex 按家書章節判斷並在最後校對時一併處理。
+- Abe 提供一張 Zoom 合照（九人：Barbara Lachance、Stella Tse、Abraham Chan、3Q 領導力學院、Debbie Liu、Xenia、Robert Durbois、Belle Chu、Byron C），請 Codex 下載後加入修正版家書，位置請 Codex 按家書章節判斷並在最後校對時一併處理。圖說（Abe 2026-12-31 21:06 EST 定）：英文「Advisory Board Team」／繁體「事工顧問團」／簡體「事工顾问团」。
 - Google Drive 工作區資料夾：`2027_ByTheSpirit_新年家書工作包`
   - 資料夾：https://drive.google.com/drive/folders/1JhbhHvQZaVnSjmfci1gUVzeb_HHm3PAs
   - 檔案名：`2026-12-31-board-team-zoom.png`（874,887 bytes，PNG）
