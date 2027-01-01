@@ -159,10 +159,10 @@ const theme=document.getElementById('theme'),musicBtn=document.getElementById('m
 let musicOn=false;
 function fadeVol(to,ms=900){const from=theme.volume,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/ms);theme.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(step)})(t0)}
 function startMusic(vol){musicBtn.classList.add('show');if(theme.paused){theme.volume=0;theme.play().then(()=>{musicOn=true;fadeVol(vol)}).catch(()=>{})}else fadeVol(vol)}
-document.querySelectorAll('[data-letter]').forEach(a=>a.addEventListener('click',()=>startMusic(.18)));
-function openFilm(e){e.preventDefault();startMusic(.38);if(fv.ended)fv.currentTime=0;if(!fv.src)fv.src=fv.dataset.src;film.classList.add('open');film.setAttribute('aria-hidden','false');fv.play().catch(()=>document.querySelector("#err").hidden=false)}
+document.querySelectorAll('[data-letter]').forEach(a=>a.addEventListener('click',()=>startMusic(.198)));
+function openFilm(e){e.preventDefault();startMusic(.418);if(fv.ended)fv.currentTime=0;if(!fv.src)fv.src=fv.dataset.src;film.classList.add('open');film.setAttribute('aria-hidden','false');fv.play().catch(()=>document.querySelector("#err").hidden=false)}
 document.querySelectorAll('[data-film]').forEach(a=>a.addEventListener('click',openFilm));
-function closeFilm(toLetter){fv.pause();film.classList.remove('open');film.setAttribute('aria-hidden','true');fadeVol(.18);if(toLetter)enterBook()}
+function closeFilm(toLetter){fv.pause();film.classList.remove('open');film.setAttribute('aria-hidden','true');fadeVol(.198);if(toLetter)enterBook()}
 document.getElementById('filmClose').onclick=()=>closeFilm(false);
 document.getElementById('filmToLetter').onclick=e=>{e.preventDefault();closeFilm(true)};
 fv.addEventListener('ended',()=>setTimeout(()=>closeFilm(true),400));
@@ -595,7 +595,7 @@ function enterBook(){if(read()){layout(0);return}let idx=[0,0];try{idx=JSON.pars
 function homeCard(){document.body.classList.remove('reading');size();window.scrollTo(0,0)}
 document.querySelectorAll('[data-letter]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();enterBook()}))
 el('home').onclick=homeCard;el('watch').onclick=openFilm;
-el('sound').onclick=()=>{if(theme.paused)startMusic(.18);else theme.pause()}
+el('sound').onclick=()=>{if(theme.paused)startMusic(.198);else theme.pause()}
 theme.onplaying=()=>el('sound').textContent='Ⅱ ♫';theme.onpause=()=>el('sound').textContent='♫';theme.onerror=()=>el('sound').textContent='♫ ×';
 function relayout(){if(read()){let j=pages[pos]?.ch||0;layout(j,pos-pages.findIndex(x=>x.ch===j))}}
 el('mode').onclick=()=>{stream=!stream;relayout()}
